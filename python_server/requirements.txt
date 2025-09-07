@@ -1,0 +1,8 @@
+Flask
+gunicorn
+rembg
+google-cloud-aiplatform
+Pillow
+onnxruntime
+replicate
+requests
