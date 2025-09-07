@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://cn5fr8jxnxuie"]
+
+[ext_resource type="Script" uid="uid://dxjt6uppo6v7u" path="res://Scripts/PlayerInputBox.gd" id="1_xqm71"]
+
+[sub_resource type="Gradient" id="Gradient_v1gob"]
+colors = PackedColorArray(0, 0, 0, 0.392157, 0, 0, 0, 0.498039)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xqm71"]
+gradient = SubResource("Gradient_v1gob")
+height = 24
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -256.0
+offset_top = 256.0
+offset_right = 256.0
+offset_bottom = 380.0
+grow_horizontal = 2
+
+[node name="PLayerName" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture = SubResource("GradientTexture2D_xqm71")
+
+[node name="Label" type="Label" parent="VBoxContainer/PLayerName"]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 23.0
+text = "Player"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PlayerInputBox" type="TextEdit" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Type here..."
+wrap_mode = 1
+scroll_fit_content_height = true
+script = ExtResource("1_xqm71")

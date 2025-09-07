@@ -64,6 +64,7 @@ width = 512
 colors = PackedColorArray(0.74978, 0.74978, 0.74978, 1, 1, 1, 1, 1)
 
 [node name="Troop" type="Control"]
+custom_minimum_size = Vector2(2048, 2048)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -71,15 +72,14 @@ offset_bottom = 40.0
 script = ExtResource("1_8vntb")
 
 [node name="Sprite" type="VBoxContainer" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = -512.0
 offset_top = -684.0
-offset_right = 512.0
-offset_bottom = 604.0
+offset_right = -383.0
+offset_bottom = -420.0
 grow_vertical = 0
 pivot_offset = Vector2(512, 644)
 
@@ -165,6 +165,9 @@ color_ramp = SubResource("Gradient_sti2e")
 hue_variation_min = -1.0
 hue_variation_max = 1.0
 
-[node name="APIRequest" type="HTTPRequest" parent="."]
+[node name="AssetRequest" type="HTTPRequest" parent="."]
 
-[connection signal="request_completed" from="APIRequest" to="." method="_on_api_request_completed"]
+[node name="ActionRequest" type="HTTPRequest" parent="."]
+
+[connection signal="request_completed" from="AssetRequest" to="." method="_on_asset_request_completed"]
+[connection signal="request_completed" from="ActionRequest" to="." method="_on_action_request_completed"]

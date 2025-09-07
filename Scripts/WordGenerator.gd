@@ -1,7 +1,7 @@
 extends Node
 
-@onready var adjectiveChoiceList : VBoxContainer = $CanvasLayer/WordChoiceList/WordChoiceColumns/AdjectiveList
-@onready var nounChoiceList : VBoxContainer = $CanvasLayer/WordChoiceList/WordChoiceColumns/NounList
+@onready var adjectiveChoiceList : VBoxContainer = $CanvasLayer/WordChoiceColumns/AdjectiveList
+@onready var nounChoiceList : VBoxContainer = $CanvasLayer/WordChoiceColumns/NounList
 
 @onready var selectedAdjectiveList : VBoxContainer = $CanvasLayer/SelectedWordList/AdjectiveList
 @onready var selectedNounList : VBoxContainer = $CanvasLayer/SelectedWordList/NounList
@@ -56,7 +56,7 @@ func generate_sprite_prompt() -> Array:
 	for adjective in adjectives:
 		adjectiveSentence += adjective.text
 		if adjectives.find(adjective) != len(adjectives) - 1:
-			adjectiveSentence += ", "
+			adjectiveSentence += " "
 		else:
 			adjectiveSentence += " "
 			
@@ -71,28 +71,40 @@ func generate_sprite_prompt() -> Array:
 		adjective.queue_free()
 	for noun in nounChoiceList.get_children():
 		noun.queue_free()
-		
+	
 	print("Generated Sprite Prompt: ", [adjectiveSentence, nounSentence])
 	
 	generate_random_words()
 
+	var style = get_random_word_from("style")
+	
 	#return ["skinny, lean, ginger, wearing glasses", "watching anime"]
-	return [adjectiveSentence, nounSentence]
+	return [style, adjectiveSentence, nounSentence]
 
 func generate_random_words():
-	for i in range(3):
+	var adjectives = []
+	var nouns = []
+	while len(adjectives) < 3:
 		var adjective = get_random_word_from("adjective")
+		if adjective not in adjectives:
+			adjectives.append(adjective)
+	
+	while len(nouns) < 3:
 		var noun = get_random_word_from("noun")
-		
-		create_noun_button(noun)
+		if noun not in nouns:
+			nouns.append(noun)
+	
+	for adjective in adjectives:
 		create_adjective_button(adjective)
+	for noun in nouns:
+		create_noun_button(noun)
 	
 func create_noun_button(buttonText : String, selected : bool = false) -> Button:
 	var newButton : Button = Button.new()
 	newButton.text = buttonText
 	newButton.pressed.connect(newButton.queue_free)
 	newButton.pressed.connect(create_noun_button.bind(buttonText, !selected))
-	newButton.pressed.connect(word_limit_check)
+	newButton.pressed.connect(word_limit_check.call_deferred)
 	
 	if !selected:
 		nounChoiceList.add_child(newButton)
@@ -106,7 +118,7 @@ func create_adjective_button(buttonText : String, selected : bool = false) -> Bu
 	newButton.text = buttonText
 	newButton.pressed.connect(newButton.queue_free)
 	newButton.pressed.connect(create_adjective_button.bind(buttonText, !selected))
-	newButton.pressed.connect(word_limit_check)
+	newButton.pressed.connect(word_limit_check.call_deferred)
 
 	if !selected:
 		adjectiveChoiceList.add_child(newButton)

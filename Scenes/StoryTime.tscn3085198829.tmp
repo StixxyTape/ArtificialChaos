@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://ch3tct4n707dq"]
+
+[ext_resource type="Script" uid="uid://de1cra8xmuwul" path="res://Scripts/Narrator.gd" id="1_85kqs"]
+[ext_resource type="Script" uid="uid://c7qmhbph3f07" path="res://Scripts/Summariser.gd" id="2_pce1s"]
+
+[sub_resource type="Gradient" id="Gradient_85kqs"]
+colors = PackedColorArray(0, 0, 0, 0.392157, 0, 0, 0, 0.498039)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_85kqs"]
+gradient = SubResource("Gradient_85kqs")
+width = 512
+height = 24
+
+[sub_resource type="Gradient" id="Gradient_jw32o"]
+colors = PackedColorArray(0, 0, 0, 0.392157, 0, 0, 0, 0.498039)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pce1s"]
+gradient = SubResource("Gradient_jw32o")
+width = 512
+height = 96
+
+[node name="StoryTime" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -124.0
+offset_right = 256.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterName" type="TextureRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_85kqs")
+
+[node name="Label" type="Label" parent="CanvasLayer/DialogueBox/CharacterName"]
+layout_mode = 0
+offset_right = 512.0
+offset_bottom = 24.0
+text = "Bla bal"
+autowrap_mode = 3
+
+[node name="TextBox" type="TextureRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = SubResource("GradientTexture2D_pce1s")
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer/DialogueBox/TextBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+
+[node name="Narrator" type="Node" parent="."]
+script = ExtResource("1_85kqs")
+
+[node name="TextRequest" type="HTTPRequest" parent="Narrator"]
+
+[node name="Summariser" type="Node" parent="."]
+script = ExtResource("2_pce1s")
+
+[node name="TextRequest" type="HTTPRequest" parent="Summariser"]
+
+[connection signal="request_completed" from="Narrator/TextRequest" to="Narrator" method="_on_text_request_completed"]
+[connection signal="request_completed" from="Summariser/TextRequest" to="Summariser" method="_on_text_request_completed"]

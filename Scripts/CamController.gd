@@ -2,6 +2,7 @@ extends Camera2D
 
 func ZoomOut():
 	zoom /= 1.2
+	
 func ZoomIn():
 	zoom *= 1.2
 

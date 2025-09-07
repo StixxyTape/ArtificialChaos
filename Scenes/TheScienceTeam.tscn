@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2ke0vs6uun3x"]
+
+[ext_resource type="Script" uid="uid://gjhpsucwjpsh" path="res://Scripts/DiscussionManager.gd" id="1_rdkje"]
+
+[sub_resource type="Gradient" id="Gradient_leyt1"]
+colors = PackedColorArray(0, 0, 0, 0.392157, 0, 0, 0, 0.498039)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_leyt1"]
+gradient = SubResource("Gradient_leyt1")
+width = 512
+height = 24
+
+[sub_resource type="Gradient" id="Gradient_rdkje"]
+colors = PackedColorArray(0, 0, 0, 0.392157, 0, 0, 0, 0.498039)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rdkje"]
+gradient = SubResource("Gradient_rdkje")
+width = 512
+height = 96
+
+[node name="The Science Team" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="DiscussionManager" type="Node" parent="."]
+script = ExtResource("1_rdkje")
+
+[node name="TextRequest" type="HTTPRequest" parent="DiscussionManager"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterName" type="TextureRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_leyt1")
+
+[node name="Label" type="Label" parent="CanvasLayer/DialogueBox/CharacterName"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 23.0
+text = "Bla bal"
+autowrap_mode = 3
+
+[node name="TextBox" type="TextureRect" parent="CanvasLayer/DialogueBox"]
+layout_mode = 2
+size_flags_vertical = 3
+texture = SubResource("GradientTexture2D_rdkje")
+
+[node name="Label" type="RichTextLabel" parent="CanvasLayer/DialogueBox/TextBox"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 619.0
+bbcode_enabled = true
+
+[connection signal="request_completed" from="DiscussionManager/TextRequest" to="DiscussionManager" method="_on_text_request_completed"]
